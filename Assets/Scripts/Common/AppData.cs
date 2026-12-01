@@ -38,6 +38,9 @@ namespace qp {
         // (boost uses, added lives, bones lost) — see LastPlayData. Mutate fields then Save().
         public static LastPlayData LastPlayData = qp.LastPlayData.Load();
 
+        // The selected character (SOCharacter.Id). null / unknown id = the default (SOCharacters.All[0]).
+        public static readonly PlayerPrefsHelper.StringHolder CharacterId = new PlayerPrefsHelper.StringHolder("qp_character_id");
+
         // Haptics (vibration) on/off.
         public static readonly PlayerPrefsHelper.BoolHolder Haptics = new PlayerPrefsHelper.BoolHolder("qp_haptics", true);
 
