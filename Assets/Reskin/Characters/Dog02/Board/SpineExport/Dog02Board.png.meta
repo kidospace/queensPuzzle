@@ -1,0 +1,754 @@
+fileFormatVersion: 2
+guid: d91820fc0d5ebc44382b5d6135055bd5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3099952067003322471
+    second: Dog02Board_0
+  - first:
+      213: 7383097112746860777
+    second: Dog02Board_1
+  - first:
+      213: 4608099278341756396
+    second: Dog02Board_2
+  - first:
+      213: 1137059486205670710
+    second: Dog02Board_3
+  - first:
+      213: -1076456369520164387
+    second: Dog02Board_4
+  - first:
+      213: -3915582146941842472
+    second: Dog02Board_5
+  - first:
+      213: 574193600113331382
+    second: Dog02Board_6
+  - first:
+      213: 685113085317249692
+    second: Dog02Board_7
+  - first:
+      213: 9058174105669513257
+    second: Dog02Board_8
+  - first:
+      213: 7644707820822554217
+    second: Dog02Board_9
+  - first:
+      213: 7093194912499475796
+    second: Dog02Board_10
+  - first:
+      213: -5392797621295206083
+    second: Dog02Board_11
+  - first:
+      213: -1399862974019619107
+    second: Dog02Board_12
+  - first:
+      213: 1512668500094699602
+    second: Dog02Board_13
+  - first:
+      213: -8592889602657018745
+    second: Dog02Board_14
+  - first:
+      213: 1945180770269773569
+    second: Dog02Board_15
+  - first:
+      213: -5372123024471375049
+    second: Dog02Board_16
+  - first:
+      213: -5152936109817857616
+    second: Dog02Board_17
+  - first:
+      213: -2397356342270643883
+    second: Dog02Board_18
+  - first:
+      213: 983575969737070031
+    second: Dog02Board_19
+  - first:
+      213: -934405532928525389
+    second: Dog02Board_20
+  - first:
+      213: 6723179715655381230
+    second: Dog02Board_21
+  - first:
+      213: -3374049861155107961
+    second: Dog02Board_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dog02Board_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 244
+        width: 173
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f6781f402caf4d0800000000000000
+      internalID: -3099952067003322471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_1
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 301
+        width: 254
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e02d7be4b7067660800000000000000
+      internalID: 7383097112746860777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_2
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 174
+        width: 173
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce55b4ff0e143ff30800000000000000
+      internalID: 4608099278341756396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 152
+        width: 90
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635f6cb0495a7cf00800000000000000
+      internalID: 1137059486205670710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_4
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 155
+        width: 93
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd14b8e92a8af01f0800000000000000
+      internalID: -1076456369520164387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_5
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 116
+        width: 58
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db8ba278ce09a9c0800000000000000
+      internalID: -3915582146941842472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_6
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 117
+        width: 55
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bcce0f7902f7f700800000000000000
+      internalID: 574193600113331382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_7
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 122
+        width: 50
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9a7e41a8b2028900800000000000000
+      internalID: 685113085317249692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_8
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 126
+        width: 56
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920b21a5b5915bd70800000000000000
+      internalID: 9058174105669513257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_9
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 131
+        width: 135
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96667c77245771a60800000000000000
+      internalID: 7644707820822554217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 114
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455a32a0137107260800000000000000
+      internalID: 7093194912499475796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_11
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 101
+        width: 53
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31b02db22fe825b0800000000000000
+      internalID: -5392797621295206083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_12
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 114
+        width: 65
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6b65bba00b29ce0800000000000000
+      internalID: -1399862974019619107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_13
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 101
+        width: 56
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25841138cf31ef410800000000000000
+      internalID: 1512668500094699602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_14
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 114
+        width: 56
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c1b77fe6cefb880800000000000000
+      internalID: -8592889602657018745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_15
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 101
+        width: 56
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10fb9d3ca9baefa10800000000000000
+      internalID: 1945180770269773569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_16
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 101
+        width: 58
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 733cfac62926275b0800000000000000
+      internalID: -5372123024471375049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_17
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 101
+        width: 55
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9f508d8e71d78b0800000000000000
+      internalID: -5152936109817857616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_18
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 101
+        width: 56
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551bde2cb11eabed0800000000000000
+      internalID: -2397356342270643883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_19
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 101
+        width: 44
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc5d9cd122d56ad00800000000000000
+      internalID: 983575969737070031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_20
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 101
+        width: 44
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bbb2a55e135803f0800000000000000
+      internalID: -934405532928525389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_21
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 101
+        width: 51
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee030c894588d4d50800000000000000
+      internalID: 6723179715655381230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dog02Board_22
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 101
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78bc46b1787fc21d0800000000000000
+      internalID: -3374049861155107961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dog02Board_0: -3099952067003322471
+      Dog02Board_1: 7383097112746860777
+      Dog02Board_10: 7093194912499475796
+      Dog02Board_11: -5392797621295206083
+      Dog02Board_12: -1399862974019619107
+      Dog02Board_13: 1512668500094699602
+      Dog02Board_14: -8592889602657018745
+      Dog02Board_15: 1945180770269773569
+      Dog02Board_16: -5372123024471375049
+      Dog02Board_17: -5152936109817857616
+      Dog02Board_18: -2397356342270643883
+      Dog02Board_19: 983575969737070031
+      Dog02Board_2: 4608099278341756396
+      Dog02Board_20: -934405532928525389
+      Dog02Board_21: 6723179715655381230
+      Dog02Board_22: -3374049861155107961
+      Dog02Board_3: 1137059486205670710
+      Dog02Board_4: -1076456369520164387
+      Dog02Board_5: -3915582146941842472
+      Dog02Board_6: 574193600113331382
+      Dog02Board_7: 685113085317249692
+      Dog02Board_8: 9058174105669513257
+      Dog02Board_9: 7644707820822554217
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

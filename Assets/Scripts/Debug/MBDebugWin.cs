@@ -349,6 +349,14 @@ namespace qp {
             if (Button("Clear saved board")) AppData.LastPlayData.Invalidate();
             if (Button("Restore bones")) { AppData.LastPlayData.bonesLost = 0; AppData.LastPlayData.Save(); }
 
+            // the board rebuilds its dogs on every new board; the win/lose popups pick theirs once
+            // per scene load
+            GUILayout.Space(16);
+            GUILayout.Label("Character (board: next board · win/lose: next scene load)");
+            var selected = SOCharacters.Selected;
+            foreach (var ch in SOCharacters.Instance.All)
+                if (ch != null && Button($"{(ch == selected ? "[x]" : "[  ]")} {ch.Id}")) AppData.CharacterId.Value = ch.Id;
+
             GUILayout.Space(16);
             string abGroup = ABTest.Group(LevelLoader.LevelsTest);
             GUILayout.Label($"A/B {LevelLoader.LevelsTest}: {abGroup ?? "not in the test"} · playing {LevelLoader.CampaignLevelSetId}");

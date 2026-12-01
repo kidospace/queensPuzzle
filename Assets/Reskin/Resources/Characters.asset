@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   All:
   - {fileID: 11400000, guid: 7b7c1b91227bb2b41b1edfc71241ebef, type: 2}
+  - {fileID: 11400000, guid: 213afdeca8d5bca4b8f2755d5f460964, type: 2}

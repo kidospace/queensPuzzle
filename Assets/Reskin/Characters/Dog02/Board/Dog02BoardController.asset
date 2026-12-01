@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd770e719cedf9048ab595e156a53016, type: 3}
+  m_Name: Dog02BoardController
+  m_EditorClassIdentifier: 
+  skeletonDataAsset: {fileID: 11400000, guid: 879cce1c205dff145b0ccf43285f9cb1, type: 2}
+  defaultState: 
+  states:
+  - name: Idle
+    spineAnim: idle_thinking
+    speed: 1
+    loop: 1
+    loopDelay: 4
+    next: 
+    nextDelay: 0
+    mix: 0
+    nextMix: -1
+  - name: Happy
+    spineAnim: 
+    speed: 1
+    loop: 0
+    loopDelay: 0
+    next: Idle
+    nextDelay: 2
+    mix: 0
+    nextMix: -1
+  - name: Cry
+    spineAnim: 
+    speed: 1
+    loop: 0
+    loopDelay: 0
+    next: _ceyIdle
+    nextDelay: 0
+    mix: 0
+    nextMix: -1
+  - name: Disappointed
+    spineAnim: disappointed
+    speed: 1
+    loop: 0
+    loopDelay: 0
+    next: Idle
+    nextDelay: 4
+    mix: 0
+    nextMix: -1
+  - name: _ceyIdle
+    spineAnim: 
+    speed: 1
+    loop: 1
+    loopDelay: 0
+    next: Idle
+    nextDelay: 0
+    mix: 0
+    nextMix: -1
