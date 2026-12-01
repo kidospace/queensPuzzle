@@ -65,6 +65,9 @@ namespace qp {
             _xMark.InitOut();
             _queenMark.InitOut();
             _wrongQueenMark.InitOut();
+            // a correct queen can only ever land on a solution cell (anything else is WRONG_QUEEN),
+            // so build the character here, during the board bloom, not on the tap
+            if (hasQueen) _queenMark.Preload();
             State = ECellType.EMPTY;
             SetHintGhost(null);
         }

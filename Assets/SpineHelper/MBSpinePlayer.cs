@@ -26,7 +26,19 @@ namespace qp {
         // Per-state playback speed; guarded so a 0 (or negative) never divides to infinity.
         static float Speed(SOSpineController.State s) => s.speed > 0.01f ? s.speed : 1f;
 
-        void Awake() {
+        void Awake() => _Setup();
+
+        /// <summary>
+        /// Do the skeleton setup now instead of on first enable — for a character built ahead of
+        /// time while still inactive (board queens on the solution cells), so the moment it shows
+        /// doesn't pay for it. Safe to call more than once; Awake later is a no-op on top of it.
+        /// </summary>
+        public void Prepare() {
+            _Setup();
+            if (_skeleton != null) _skeleton.Initialize(false);
+        }
+
+        void _Setup() {
             _skeleton = GetComponent<SkeletonAnimation>();
             // scaled (normal) time: the game never touches timeScale, and the unscaled clock is
             // real wall-clock — which the Unity Recorder's stepped playback renders fast-forwarded

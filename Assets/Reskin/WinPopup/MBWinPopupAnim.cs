@@ -18,9 +18,10 @@ namespace qp {
 
         void Awake() {
             _animator = GetComponent<Animator>();
-            // $WinQueen is the popup's own slot (placement, scale, CanvasGroup); the character
-            // is whatever sits under it.
+            // $WinQueen is the popup's own slot (CanvasGroup, kept at identity); the selected
+            // character is loaded into it and carries its own placement.
             var slot = transform.RecursiveFindChild("$WinQueen");
+            CharacterSlot.Fill(slot, SOCharacters.WinPrefab);
             _char = slot != null ? slot.GetComponentInChildren<MBSpinePlayer>(true) : null;
         }
 
