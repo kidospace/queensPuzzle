@@ -368,8 +368,8 @@ namespace qp {
         }
 
         // ---- profile and skins --------------------------------------------------------------
-        // Do players open the profile, do they change anything, and do they put on what they
-        // won. What they won is in gift_earned. The p_ events carry p_level (the campaign level,
+        // Do players open the profile and do they change anything. What they won is in
+        // gift_earned. The p_ events carry p_level (the campaign level,
         // 1-based).
 
         /// <summary>The profile popup was opened.</summary>
@@ -425,11 +425,6 @@ namespace qp {
             Send("gift_earned");
 #endif
         }
-
-        /// <summary>The answer to "Use / Not now" on a gift that held skins: p_used 1 or 0, and
-        /// how many skins the question was about. Which ones is in the gift_earned just before.</summary>
-        public static void SkinOffer(bool used, int count) =>
-            _profileEvent("skin_offer", ("p_used", used ? 1 : 0), ("p_count", count));
 
         static void _profileEvent(string name, params (string key, object value)[] values) {
             int level = AppData.LevelIdx.Value + 1;

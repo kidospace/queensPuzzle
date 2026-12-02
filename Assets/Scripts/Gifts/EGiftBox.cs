@@ -7,5 +7,6 @@ namespace qp {
         Tournament1,
         Tournament2,
         Tournament3,
+        PawFriends,   // a full Paw Friends bar: the new dog
     }
 }

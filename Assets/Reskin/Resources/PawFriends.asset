@@ -10,8 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 449cb24b38be29d4e8c23fb185e1c199, type: 3}
-  m_Name: Characters
+  m_Name: PawFriends
   m_EditorClassIdentifier: 
   All:
-  - {fileID: 11400000, guid: 7b7c1b91227bb2b41b1edfc71241ebef, type: 2}
-  - {fileID: 11400000, guid: 213afdeca8d5bca4b8f2755d5f460964, type: 2}
+  - Character: {fileID: 11400000, guid: 7b7c1b91227bb2b41b1edfc71241ebef, type: 2}
+    UnlockAt: 0
+  - Character: {fileID: 11400000, guid: 213afdeca8d5bca4b8f2755d5f460964, type: 2}
+    UnlockAt: 10

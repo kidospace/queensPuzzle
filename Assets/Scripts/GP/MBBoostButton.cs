@@ -51,7 +51,14 @@ namespace qp {
             _offline = transform.RecursiveFindChild("$Offline");
 
             _amountText = _amount.RecursiveFindChild<TMPro.TMP_Text>("$AmountText");
-            
+
+            // the Queen boost is the selected dog (SOPawFriend.BoostIcon); a new selection takes
+            // effect on the next scene load
+            if (BoostType == EBoostType.QUEEN) {
+                var icon = transform.RecursiveFindChild<Image>("$Icon");
+                var dog = SOPawFriends.Selected;
+                if (icon != null && dog != null && dog.BoostIcon != null) icon.sprite = dog.BoostIcon;
+            }
 
             // interactable=false only blocks clicks — no gray-out (disabled looks like normal)
             var colors = GetButton().colors;

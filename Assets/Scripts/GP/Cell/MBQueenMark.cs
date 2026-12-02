@@ -20,7 +20,7 @@ namespace qp {
         // player. Only solution cells get one (Preload); this lazy path is the fallback.
         private MBSpinePlayer _Player() {
             if (_player == null) {
-                CharacterSlot.Fill(transform.RecursiveFindChild("$Character"), SOCharacters.BoardPrefab);
+                CharacterSlot.Fill(transform.RecursiveFindChild("$Character"), SOPawFriends.BoardPrefab);
                 _player = GetComponentInChildren<MBSpinePlayer>(true);
             }
             return _player;

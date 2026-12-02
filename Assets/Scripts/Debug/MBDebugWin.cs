@@ -353,9 +353,9 @@ namespace qp {
             // per scene load
             GUILayout.Space(16);
             GUILayout.Label("Character (board: next board · win/lose: next scene load)");
-            var selected = SOCharacters.Selected;
-            foreach (var ch in SOCharacters.Instance.All)
-                if (ch != null && Button($"{(ch == selected ? "[x]" : "[  ]")} {ch.Id}")) AppData.CharacterId.Value = ch.Id;
+            var selected = SOPawFriends.Selected;
+            foreach (var f in SOPawFriends.Instance.All)
+                if (f.Character is var ch && ch != null && Button($"{(ch == selected ? "[x]" : "[  ]")} {ch.Id}")) AppData.CharacterId.Value = ch.Id;
 
             GUILayout.Space(16);
             string abGroup = ABTest.Group(LevelLoader.LevelsTest);

@@ -21,7 +21,7 @@ namespace qp {
             // $WinQueen is the popup's own slot (CanvasGroup, kept at identity); the selected
             // character is loaded into it and carries its own placement.
             var slot = transform.RecursiveFindChild("$WinQueen");
-            CharacterSlot.Fill(slot, SOCharacters.WinPrefab);
+            CharacterSlot.Fill(slot, SOPawFriends.WinPrefab);
             _char = slot != null ? slot.GetComponentInChildren<MBSpinePlayer>(true) : null;
         }
 

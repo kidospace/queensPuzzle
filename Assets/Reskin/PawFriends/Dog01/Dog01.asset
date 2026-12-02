@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e7794449c205dd47bb696ac1f505f36, type: 3}
-  m_Name: Dog02
+  m_Name: Dog01
   m_EditorClassIdentifier: 
-  Id: dog02
-  Icon: {fileID: 0}
-  Board: {fileID: 5208405178962480555, guid: 77d67650c448ec44cae7a38513cbe7a6, type: 3}
-  Win: {fileID: 0}
-  Lose: {fileID: 0}
+  Id: dog01
+  BoostIcon: {fileID: 21300000, guid: 842d07d07ed0d104d9dcd3880a48b06e, type: 3}
+  Board: {fileID: 5208405178962480555, guid: 143020cbefc51ac499daf2373e1afe66, type: 3}
+  Win: {fileID: 4000000000000000001, guid: 29af33dc91bfc8d4b9a60b981979535f, type: 3}
+  Lose: {fileID: 4000000000000000001, guid: 942893c676464e5e9bf1708a2522658c, type: 3}

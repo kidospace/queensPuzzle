@@ -6,15 +6,18 @@ namespace qp {
     /// One playable character (dog): the prefabs shown on the board, in the win popup and in the
     /// lose popup. Each prefab carries its own placement (position/scale on its root) — the slots
     /// it is loaded into stay at identity. A missing prefab falls back to the default character's
-    /// (see SOCharacters), so a character can ship before all its animations are done.
+    /// (see SOPawFriends), so a character can ship before all its animations are done.
     /// </summary>
-    [CreateAssetMenu(fileName = "Character", menuName = "QueensPuzzle/Character")]
-    public class SOCharacter : ScriptableObject {
+    [CreateAssetMenu(fileName = "PawFriend", menuName = "QueensPuzzle/Paw Friend")]
+    public class SOPawFriend : ScriptableObject {
 
         // Persisted in AppData.CharacterId — never rename once shipped.
         public string Id;
 
-        public Sprite Icon;
+        [Tooltip("The dog's head: the Queen boost button and its reward card while this dog is " +
+                 "selected, and the dog's own card in the gift that gives it.")]
+        [UnityEngine.Serialization.FormerlySerializedAs("Icon")]
+        public Sprite BoostIcon;
 
         public GameObject Board;   // queen on a board cell
         public GameObject Win;     // win popup

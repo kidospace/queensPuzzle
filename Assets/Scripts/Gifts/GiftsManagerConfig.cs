@@ -20,8 +20,14 @@ namespace qp {
         [Tooltip("Sprite shown for each boost type in the reward UI — swap here to change it everywhere.")]
         public BoostSprite[] boostSprites;
 
-        /// <summary>The configured sprite for a boost type, or null if none is set.</summary>
+        /// <summary>The configured sprite for a boost type, or null if none is set. The Queen
+        /// boost is the selected dog: its <see cref="SOPawFriend.BoostIcon"/> wins when set.
+        /// Main thread only (reads the selection).</summary>
         public Sprite SpriteFor(EBoostType type) {
+            if (type == EBoostType.QUEEN) {
+                var dog = SOPawFriends.Selected;
+                if (dog != null && dog.BoostIcon != null) return dog.BoostIcon;
+            }
             if (boostSprites != null)
                 foreach (var b in boostSprites)
                     if (b.type == type) return b.sprite;
@@ -39,6 +45,9 @@ namespace qp {
 
         [Tooltip("Card a name skin shows on in the gift popup; its $Label (with MBSkinName) is a short sample of text in the skin.")]
         public GameObject nameSkinCard;
+
+        [Tooltip("Card a new Paw Friend (dog) shows on in the gift popup; its $Icon is the dog's BoostIcon.")]
+        public GameObject friendCard;
 
         /// <summary>The box prefab configured for a gift, or null if none is set.</summary>
         public GameObject BoxFor(EGiftBox type) {

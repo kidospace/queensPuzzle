@@ -24,7 +24,7 @@ namespace qp {
             // $LoseDog is the popup's own slot (CanvasGroup, kept at identity); the selected
             // character is loaded into it and carries its own placement.
             var slot = transform.RecursiveFindChild("$LoseDog");
-            CharacterSlot.Fill(slot, SOCharacters.LosePrefab);
+            CharacterSlot.Fill(slot, SOPawFriends.LosePrefab);
             _char = slot != null ? slot.GetComponentInChildren<MBSpinePlayer>(true) : null;
             _showVideo = transform.RecursiveFindChild("$ShowVideo").gameObject;
         }

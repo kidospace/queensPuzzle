@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 8010274208897569482}
   - component: {fileID: 7807003396959013796}
   m_Layer: 0
-  m_Name: Icon
+  m_Name: $Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
