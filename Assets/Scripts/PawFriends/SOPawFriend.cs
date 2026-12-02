@@ -19,6 +19,9 @@ namespace qp {
         [UnityEngine.Serialization.FormerlySerializedAs("Icon")]
         public Sprite BoostIcon;
 
+        [Tooltip("Hidden portrait shown on the gift preview before this friend is unlocked.")]
+        public Sprite Silhouette;
+
         public GameObject Board;   // queen on a board cell
         public GameObject Win;     // win popup
         public GameObject Lose;    // lose popup

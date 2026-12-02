@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: dog02
   BoostIcon: {fileID: 21300000, guid: 0e6bcc5d3715e6a4186eae864d7dcd31, type: 3}
+  Silhouette: {fileID: 21300000, guid: fc893b71793b4548b5ba613cc3aa95b0, type: 3}
   Board: {fileID: 5208405178962480555, guid: 77d67650c448ec44cae7a38513cbe7a6, type: 3}
   Win: {fileID: 0}
   Lose: {fileID: 0}
