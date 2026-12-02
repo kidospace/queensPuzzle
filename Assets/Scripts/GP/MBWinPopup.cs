@@ -6,11 +6,8 @@ using UnityEngine;
 namespace qp {
     public class MBWinPopup : MonoBehaviour {
 
-        const float DailyYAlone = -28f;   // $DailyChallange y when it's the only row
-
         CanvasGroup _group;
         bool _showing;      // a real win is on screen (guards the layout pass from hiding it)
-        float _dailyY = float.NaN;   // $DailyChallange's authored y, cached on first daily show
 
         /// <summary>The one way to open the popup (MBGameplay.Win).</summary>
         public void Show() {
@@ -33,33 +30,27 @@ namespace qp {
         }
 
         // Social-proof block ($Achievement): $Fast/$Bones carry the ONE strongest comparison
-        // from WinAchievement.Pick in their $Text; $DailyChallange shows the run's clock and
-        // exists only on daily-challenge wins. Runs in OnEnable so it's fresh on every show;
-        // the layout pass (_showing == false) hides the whole block.
+        // from WinAchievement.Pick in their $Text. $DailyChallange sits under the title and
+        // shows the run's clock on daily-challenge wins only (the slot under the dog is the
+        // next-dog progress). Runs in OnEnable so it's fresh on every show; the layout pass
+        // (_showing == false) hides both.
         void OnEnable() {
-            var root = transform.RecursiveFindChild("$Achievement");
-            if (root == null) return;
-
             var a = _showing ? WinAchievement.Pick() : WinAchievement.None;
             bool daily = _showing && DailyChallengeManager.InDailyRun;
 
-            root.gameObject.SetActive(daily || a.Type != EWinAchievement.None);
+            var root = transform.RecursiveFindChild("$Achievement");
+            if (root != null) {
+                root.gameObject.SetActive(a.Type != EWinAchievement.None);
+                _SetRow(root, "$Fast", a.Type == EWinAchievement.Time, a);
+                _SetRow(root, "$Bones", a.Type == EWinAchievement.NoBones, a);
+            }
 
-            _SetRow(root, "$Fast", a.Type == EWinAchievement.Time, a);
-            _SetRow(root, "$Bones", a.Type == EWinAchievement.NoBones, a);
-
-            var dailyRow = root.RecursiveFindChild("$DailyChallange");
+            var dailyRow = transform.RecursiveFindChild("$DailyChallange");
             if (dailyRow != null) {
                 dailyRow.gameObject.SetActive(daily);
                 if (daily) {
                     var time = dailyRow.RecursiveFindChild<TMPro.TMP_Text>("$Time");
                     if (time != null) time.text = _Clock(DailyChallengeManager.State.timeSec);
-
-                    // Alone (no achievement row underneath) the daily row drops toward center.
-                    var rt = (RectTransform)dailyRow;
-                    if (float.IsNaN(_dailyY)) _dailyY = rt.anchoredPosition.y;   // authored y
-                    rt.anchoredPosition = new Vector2(rt.anchoredPosition.x,
-                        a.Type == EWinAchievement.None ? DailyYAlone : _dailyY);
                 }
             }
         }
