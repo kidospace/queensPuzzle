@@ -117,6 +117,7 @@ namespace qp {
         EGiftBox _giftBox = EGiftBox.Tournament1;
         readonly int[] _giftBoosts = new int[Enum.GetValues(typeof(EBoostType)).Length];
         readonly System.Collections.Generic.HashSet<string> _giftSkins = new System.Collections.Generic.HashSet<string>();
+        readonly System.Collections.Generic.HashSet<string> _giftFriends = new System.Collections.Generic.HashSet<string>();   // dog ids
         string _giftSlotOpen = "";
 
         /// <summary>
@@ -164,11 +165,24 @@ namespace qp {
                 }
             }
 
-            int count = _giftSkins.Count;
+            // Paw Friends: any dog, owned or not — a gift can always hand one over.
+            var friends = SOPawFriends.Instance != null ? SOPawFriends.Instance.All : null;
+            if (friends != null && friends.Length > 0) {
+                bool open = _giftSlotOpen == "$friends";
+                if (Button($"{(open ? "v" : ">")} new friend: {_giftFriends.Count} of {friends.Length} picked")) _giftSlotOpen = open ? "" : "$friends";
+                if (open) foreach (var f in friends) {
+                    if (f.Character == null) continue;
+                    string id = f.Character.Id;
+                    bool on = _giftFriends.Contains(id);
+                    if (Button($"   {(on ? "[x]" : "[  ]")} {id}  (at {f.UnlockAt})")) { if (on) _giftFriends.Remove(id); else _giftFriends.Add(id); }
+                }
+            }
+
+            int count = _giftSkins.Count + _giftFriends.Count;
             foreach (int n in _giftBoosts) if (n > 0) count++;
             GUILayout.BeginHorizontal();
             if (Button($"OPEN GIFT ({count})") && count > 0) _openGift(_giftBox, _giveDebugGift());
-            if (Button("Clear")) { Array.Clear(_giftBoosts, 0, _giftBoosts.Length); _giftSkins.Clear(); }
+            if (Button("Clear")) { Array.Clear(_giftBoosts, 0, _giftBoosts.Length); _giftSkins.Clear(); _giftFriends.Clear(); }
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
@@ -187,6 +201,10 @@ namespace qp {
                 var skin = ProfileManager.Give(key.Substring(0, cut), key.Substring(cut + 1));
                 if (skin != null) given.Add(new SkinReward { slot = skin.slot, item = skin.item });
             }
+            if (SOPawFriends.Instance != null)
+                foreach (var f in SOPawFriends.Instance.All)
+                    if (f.Character != null && _giftFriends.Contains(f.Character.Id))
+                        given.Add(GiftsManager.Grant(new FriendReward { friend = f.Character }));
             return given;
         }
 
