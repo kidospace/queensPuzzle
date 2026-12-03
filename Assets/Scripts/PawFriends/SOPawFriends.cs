@@ -52,5 +52,27 @@ namespace qp {
         public static GameObject BoardPrefab => Selected.Board != null ? Selected.Board : Default.Board;
         public static GameObject WinPrefab => Selected.Win != null ? Selected.Win : Default.Win;
         public static GameObject LosePrefab => Selected.Lose != null ? Selected.Lose : Default.Lose;
+
+        // ---- progress -----------------------------------------------------------------------------
+
+        /// <summary>The player's progress toward friends: campaign levels won + dailies solved.
+        /// Nothing is saved for it.</summary>
+        public static int Progress => AppData.LevelIdx.Value + DailyChallengeManager.BoardsSolved;
+
+        /// <summary>The friend still ahead at <paramref name="progress"/> — the nearest one whose
+        /// UnlockAt is not passed yet — or null when none is left. <paramref name="from"/> is where
+        /// its stretch starts: the UnlockAt of the friend before it (0 for the first).</summary>
+        public static Friend Next(int progress, out int from) {
+            from = 0;
+            Friend next = null;
+            var all = Instance != null ? Instance.All : null;
+            if (all == null) return null;
+            foreach (var f in all) {
+                if (f == null || f.Character == null || f.UnlockAt <= 0) continue;   // 0 = everyone has it
+                if (f.UnlockAt >= progress) { if (next == null || f.UnlockAt < next.UnlockAt) next = f; }
+                else if (f.UnlockAt > from) from = f.UnlockAt;
+            }
+            return next;
+        }
     }
 }

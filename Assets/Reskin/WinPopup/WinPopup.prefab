@@ -279,6 +279,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7963363601154804330}
   - component: {fileID: 8546274247747278128}
+  - component: {fileID: 6201993923016770480}
   m_Layer: 0
   m_Name: $PawFriends
   m_TagString: Untagged
@@ -334,6 +335,18 @@ MonoBehaviour:
     BottomNormal: 0
     LeftNormal: 0
     RightNormal: 0
+--- !u!114 &6201993923016770480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946432891877589311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 343848a8bf112fb49b7c135199c19c94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &948737500990191295
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,9 +15,11 @@ namespace qp {
 
         Animator _animator;
         MBSpinePlayer _char;
+        MBPawFriendsCard _friends;   // bottom card: the way to the next friend
 
         void Awake() {
             _animator = GetComponent<Animator>();
+            _friends = GetComponentInChildren<MBPawFriendsCard>(true);
             // $WinQueen is the popup's own slot (CanvasGroup, kept at identity); the selected
             // character is loaded into it and carries its own placement.
             var slot = transform.RecursiveFindChild("$WinQueen");
@@ -31,6 +33,7 @@ namespace qp {
             // frame instead of flashing the stale pose until PlayCharIn fires later in the cascade.
             if (_char != null) _char.StartFrame("WinIn");
             _SetBones();
+            if (_friends != null) _friends.Refresh();
 
             _animator.Play(ShowState, 0, 0f);
 
@@ -61,6 +64,11 @@ namespace qp {
         /// <summary>Animation event. Starts the character; its controller chains WinIn -> WinIdle.</summary>
         public void PlayCharIn() {
             if (_char != null) _char.Play("WinIn");
+        }
+
+        /// <summary>Animation event, once the Paw Friends card has settled: this win's cell fills.</summary>
+        public void PlayPawFriends() {
+            if (_friends != null) _friends.PlayGain();
         }
 
         /// <summary>Animation event. Barks the win puppy. Silent while the clip is still a placeholder.</summary>
