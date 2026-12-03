@@ -10,13 +10,14 @@ namespace qp {
     /// <summary>
     /// Paw Friends card on the win popup ($PawFriends): the way to the next friend (dog).
     /// The $Track cells fill with the share of its stretch already done (from the friend before
-    /// it to its UnlockAt), $Title says how many levels are left, and the mystery tooltip's $Icon
+    /// it to its UnlockAt; on a long stretch a win fills part of a cell — see PawFriendsTrack),
+    /// $Title says how many levels are left, and the mystery tooltip's $Icon
     /// is the next dog's <see cref="SOPawFriend.Silhouette"/>. No friend left: the card hides.
     ///
     /// Nothing is saved: progress is <see cref="SOPawFriends.Progress"/>, and the win that reaches
     /// a friend's UnlockAt is the one that gives it. MBWinPopupAnim calls <see cref="Refresh"/> on
     /// every open (the card as it stood before this win) and <see cref="PlayGain"/> once the card
-    /// has settled (animation event): this win's cell fills in, softly. On the winning step the
+    /// has settled (animation event): the track grows by this win's share, softly. On the winning step the
     /// card shows the real box from the start ($Box — a Gifts/Boxes instance, like the streak
     /// popup's, instead of the $Color picture), the title says "You found a new friend!" and the box
     /// flies into the gift popup as soon as the last cell is in, which opens on the new friend
@@ -26,10 +27,9 @@ namespace qp {
     public class MBPawFriendsCard : MonoBehaviour {
 
         const string Gold = "#FEBD22";
-        const float GainSeconds = 0.9f;    // a new cell fading in, slowly
-        const float GainScale = 1.03f;     // ...barely settling from this size
+        const float GainSeconds = 0.9f;    // the track growing by this win's share, slowly
         const int CloseLevels = 10;        // up to this many left it is "Only N levels"
-        const float LaunchAt = 0.5f;       // share of the cell's fill after which a friend's gift flies
+        const float LaunchAt = 0.5f;       // share of the growth after which a friend's gift flies
         const float TurnSeconds = 0.5f;    // after the gift: the card fading to the next friend (or away)
 
         Image[] _fills;          // $Fill of every $Cell, in order
@@ -41,7 +41,8 @@ namespace qp {
         CanvasGroup _group;      // on this object — the Animator owns $Card's
         bool _cached;
 
-        int _progress, _before, _after;   // cells filled before this win / after it
+        int _progress;
+        float _before, _after;            // cells' worth filled before this win / after it
         SOPawFriend _won;                 // the friend this win reached, or null
         MBGiftPopup _giftPopup;
         Coroutine _gain;
@@ -71,7 +72,7 @@ namespace qp {
                 if (_busy) _showBox();   // the gift that will fly is the box from the gift popup
             }
             _paint(next, from, _progress - 1);
-            _after = _cellsAt(_progress, from, next.UnlockAt - from);
+            _after = PawFriendsTrack.Amount(_progress, from, next.UnlockAt, _fills.Length);
             // the count is already this win's; only the friend's own step turns its title later
             if (_won == null && _title != null) _title.text = _titleText(next.UnlockAt - _progress);
         }
@@ -91,23 +92,15 @@ namespace qp {
         }
 
         IEnumerator _playGain() {
-            // this win's cell; on a friend's step the gift takes off once the cell reads as full,
-            // while the rest of its fade finishes under the popup
+            // this win's share; on a friend's step the gift takes off once the track reads as full,
+            // while the rest of its growth finishes under the popup
             bool launched = false;
-            for (int i = _before; i < _after; i++) _fills[i].gameObject.SetActive(true);
             for (float t = 0f; t < GainSeconds; t += Time.unscaledDeltaTime) {
                 if (!launched && t >= GainSeconds * LaunchAt) launched = _launchGift();
-                float p = Mathf.SmoothStep(0f, 1f, t / GainSeconds);
-                for (int i = _before; i < _after; i++) {
-                    _fills[i].transform.localScale = Vector3.one * Mathf.Lerp(GainScale, 1f, p);
-                    _setAlpha(_fills[i], p);
-                }
+                PawFriendsTrack.Paint(_fills, Mathf.Lerp(_before, _after, Mathf.SmoothStep(0f, 1f, t / GainSeconds)));
                 yield return null;
             }
-            for (int i = _before; i < _after; i++) {
-                _fills[i].transform.localScale = Vector3.one;
-                _setAlpha(_fills[i], 1f);
-            }
+            PawFriendsTrack.Paint(_fills, _after);
 
             if (!launched) launched = _launchGift();
             if (launched) {
@@ -140,12 +133,8 @@ namespace qp {
 
         // Cells, title and mystery picture for `next`, as they stand at `progress`.
         void _paint(SOPawFriends.Friend next, int from, int progress) {
-            _before = _cellsAt(progress, from, next.UnlockAt - from);
-            for (int i = 0; i < _fills.Length; i++) {
-                _fills[i].gameObject.SetActive(i < _before);
-                _fills[i].transform.localScale = Vector3.one;
-                _setAlpha(_fills[i], 1f);
-            }
+            _before = PawFriendsTrack.Amount(progress, from, next.UnlockAt, _fills.Length);
+            PawFriendsTrack.Paint(_fills, _before);
             if (_title != null) _title.text = _titleText(next.UnlockAt - progress);
             if (_mystery != null && next.Character.Silhouette != null) _mystery.sprite = next.Character.Silhouette;
         }
@@ -181,9 +170,6 @@ namespace qp {
             string levels = $"<color={Gold}>{left} level{(left == 1 ? "" : "s")}</color>";
             return left <= CloseLevels ? $"Only {levels} to a new friend!" : $"{levels} to a new friend!";
         }
-
-        int _cellsAt(int progress, int from, int span) =>
-            Mathf.Clamp(Mathf.FloorToInt(_fills.Length * (progress - from) / (float)Mathf.Max(1, span)), 0, _fills.Length);
 
         static void _setAlpha(Graphic g, float a) { var c = g.color; c.a = a; g.color = c; }
 
