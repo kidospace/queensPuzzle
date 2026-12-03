@@ -111,7 +111,9 @@ namespace qp {
             Anim.Rebind();          // start from Idle, not from the last show's held end state
             var art = Box.transform.Find("$BoxSlot");
             if (from != null && art != null && art.childCount > 0) {
-                Box.GetComponent<MBGiftArrive>().Begin(from, art.GetChild(0));
+                var arrive = Box.GetComponent<MBGiftArrive>();
+                arrive.Begin(from, art.GetChild(0));
+                Anim.SetFloat("ArriveSpeed", arrive.Speed);   // the Arrive state's speed multiplier
                 Anim.SetTrigger("Arrive");
             } else {
                 Anim.SetTrigger("Reveal");

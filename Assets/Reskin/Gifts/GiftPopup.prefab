@@ -20904,7 +20904,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 243c98e8ac30ede4bb16852f19099f3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _zorderTypeStr: POPUPS
+  _zorderTypeStr: GIFT_POPUP
   _targetMode: 0
   _specificGameObject: {fileID: 0}
 --- !u!95 &966433813636832139

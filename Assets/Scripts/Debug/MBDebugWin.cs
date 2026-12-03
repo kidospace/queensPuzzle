@@ -332,6 +332,12 @@ namespace qp {
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
             float w = Screen.width / scale, h = Screen.height / scale;
 
+            // a dark sheet over the whole game, so the window reads clearly
+            var tint = GUI.color;
+            GUI.color = new Color(0f, 0f, 0f, 0.92f);
+            GUI.DrawTexture(new Rect(0, 0, w, h), Texture2D.whiteTexture);
+            GUI.color = tint;
+
             GUILayout.BeginArea(new Rect(10, 10, w - 20, h - 20), GUI.skin.box);
             // Close up here as well, outside the scroll: the one at the bottom is a long way down.
             GUILayout.BeginHorizontal();

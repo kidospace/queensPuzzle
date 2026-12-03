@@ -8,6 +8,7 @@ namespace qp {
 
         CanvasGroup _group;
         bool _showing;      // a real win is on screen (guards the layout pass from hiding it)
+        MBPawFriendsCard _friends;   // holds Next while a new friend's gift is on its way
 
         /// <summary>The one way to open the popup (MBGameplay.Win).</summary>
         public void Show() {
@@ -23,6 +24,7 @@ namespace qp {
         private void Awake() {
             var levelBtn = transform.RecursiveFindChild<MBLevelButton>("$LvlButton");
             if (levelBtn != null) levelBtn.GetButton().onClick.AddListener(Next);
+            _friends = GetComponentInChildren<MBPawFriendsCard>(true);
 
             _group = GetComponent<CanvasGroup>();
             if (_group == null) _group = gameObject.AddComponent<CanvasGroup>();
@@ -93,6 +95,7 @@ namespace qp {
         // no scene reload, so the scene and the banner ad stay loaded.
         // Daily: there is no next level today — back to the lobby (which shows the Done card).
         void Next() {
+            if (_friends != null && _friends.IsBusy) return;   // the new friend's gift comes first
             _showing = false;
             gameObject.SetActive(false);
 

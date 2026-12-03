@@ -11,7 +11,8 @@ namespace qp {
             BOARD_ANIMS,
             TOUTURIAL,
             ON_TOTRIAL,
-            POPUPS
+            POPUPS,
+            GIFT_POPUP      // opens over other popups (the win popup's new-friend gift)
         }
 
         public override Type GetEnumType() {

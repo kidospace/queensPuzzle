@@ -17,6 +17,14 @@ namespace qp {
         public float ArcHeight = 140f;   // how far the path bows up above the straight line
         public float Lean = 8f;          // degrees it tilts into the flight, back to 0 on landing
         public float Impact = 1.5f;      // speed it still has as it lands (0 = eases to a stop)
+        [Tooltip("Flights up to this far (popup units) take the clip's own time; longer ones slow " +
+                 "down so every gift seems to travel at the same pace.")]
+        public float PaceDistance = 400f;
+        public float MaxSlowdown = 2f;   // the longest flight takes at most this many times the clip
+
+        /// <summary>Playback speed for the "Arrive" clip on this flight (1 = the clip as made),
+        /// set by <see cref="Begin"/>: a long way gets more time.</summary>
+        public float Speed { get; private set; } = 1f;
 
         Vector3 _restPos, _restScale, _fromPos, _fromScale;
         Quaternion _restRot;
@@ -39,6 +47,10 @@ namespace qp {
             _fromPos = parent.InverseTransformPoint(from.position) - d * k;
             _fromPos.z = _restPos.z;
             _fromScale = _restScale * k;
+
+            // same pace for every gift: more time for a longer way (gently — square root)
+            float way = Vector2.Distance(_fromPos, _restPos);
+            Speed = 1f / Mathf.Clamp(Mathf.Sqrt(way / Mathf.Max(1f, PaceDistance)), 1f, MaxSlowdown);
 
             Arrive = 0f;
             _flying = true;
