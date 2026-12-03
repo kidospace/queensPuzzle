@@ -29,6 +29,7 @@ namespace qp {
         const float GainSeconds = 0.9f;    // a new cell fading in, slowly
         const float GainScale = 1.03f;     // ...barely settling from this size
         const int CloseLevels = 10;        // up to this many left it is "Only N levels"
+        const float LaunchAt = 0.5f;       // share of the cell's fill after which a friend's gift flies
         const float TurnSeconds = 0.5f;    // after the gift: the card fading to the next friend (or away)
 
         Image[] _fills;          // $Fill of every $Cell, in order
@@ -90,9 +91,12 @@ namespace qp {
         }
 
         IEnumerator _playGain() {
-            // this win's cell
+            // this win's cell; on a friend's step the gift takes off once the cell reads as full,
+            // while the rest of its fade finishes under the popup
+            bool launched = false;
             for (int i = _before; i < _after; i++) _fills[i].gameObject.SetActive(true);
             for (float t = 0f; t < GainSeconds; t += Time.unscaledDeltaTime) {
+                if (!launched && t >= GainSeconds * LaunchAt) launched = _launchGift();
                 float p = Mathf.SmoothStep(0f, 1f, t / GainSeconds);
                 for (int i = _before; i < _after; i++) {
                     _fills[i].transform.localScale = Vector3.one * Mathf.Lerp(GainScale, 1f, p);
@@ -105,17 +109,23 @@ namespace qp {
                 _setAlpha(_fills[i], 1f);
             }
 
-            if (_won != null && _giftPopup != null) {
-                if (_title != null) _title.text = _titleText(0);
-                GiftsManager.ShowGift(_giftPopup, EGiftBox.PawFriends,
-                    new IReward[] { new FriendReward { friend = _won } }, _box);
-                if (_box != null) _box.gameObject.SetActive(false);   // the popup's box takes over
+            if (!launched) launched = _launchGift();
+            if (launched) {
                 yield return new WaitWhile(() => _giftPopup.IsShowing);
-
                 yield return _turnToNext();
             }
             _busy = false;
             _gain = null;
+        }
+
+        // The friend's gift flies from the card into the gift popup. False when this win gives none.
+        bool _launchGift() {
+            if (_won == null || _giftPopup == null) return false;
+            if (_title != null) _title.text = _titleText(0);
+            GiftsManager.ShowGift(_giftPopup, EGiftBox.PawFriends,
+                new IReward[] { new FriendReward { friend = _won } }, _box);
+            if (_box != null) _box.gameObject.SetActive(false);   // the popup's box takes over
+            return true;
         }
 
         // After the gift: the card fades out and comes back on the next friend, or stays gone.
