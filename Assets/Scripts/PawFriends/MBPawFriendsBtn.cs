@@ -42,6 +42,14 @@ namespace qp {
                     }
                 _fills = fills.ToArray();
             }
+
+            // Either face of the card opens the popup.
+            var popup = FindAnyObjectByType<MBPawFriendsPopup>(FindObjectsInactive.Include);
+            if (popup == null) CDebug.LogError("[MBPawFriendsBtn] MBPawFriendsPopup missing in the scene");
+            foreach (var root in new[] { _progressRoot, _chooseRoot }) {
+                var button = root != null ? root.GetComponent<Button>() : null;
+                if (button != null && popup != null) button.onClick.AddListener(popup.Show);
+            }
         }
 
         void OnEnable() => _apply();

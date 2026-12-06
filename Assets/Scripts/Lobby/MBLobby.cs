@@ -34,6 +34,11 @@ namespace qp {
             if (profileBtn != null) profileBtn.onClick.AddListener(() => { if (_profile != null) _profile.Show(); });
             else Debug.LogError("[MBLobby] $ProfileBtn missing in the scene");
 
+            // Paw Friends: opened by the lobby card ($PawFriendsBtn), woken the same way.
+            var pawFriends = FindAnyObjectByType<MBPawFriendsPopup>(FindObjectsInactive.Include);
+            if (pawFriends != null) pawFriends.gameObject.SetActive(true);
+            else Debug.LogError("[MBLobby] MBPawFriendsPopup missing in the scene");
+
             var streakProgressPopup = FindAnyObjectByType<MBDailyStreakInfoPopup>(FindObjectsInactive.Include);
             if (streakProgressPopup != null) streakProgressPopup.gameObject.SetActive(true);
             else Debug.LogError("[MBGameplay] MBDailyStreakInGamePopup missing in the scene");
