@@ -16,11 +16,20 @@ MonoBehaviour:
   defaultState: 
   states:
   - name: Idle
-    spineAnim: idle_thinking
+    spineAnim: idle
     speed: 1
     loop: 1
-    loopDelay: 4
-    next: 
+    loopDelay: 0
+    next: Thinking
+    nextDelay: 8
+    mix: 0
+    nextMix: -1
+  - name: Thinking
+    spineAnim: idle_thinking
+    speed: 1
+    loop: 0
+    loopDelay: 0
+    next: Idle
     nextDelay: 0
     mix: 0
     nextMix: -1
@@ -30,7 +39,7 @@ MonoBehaviour:
     loop: 0
     loopDelay: 0
     next: Idle
-    nextDelay: 2
+    nextDelay: 0
     mix: 0
     nextMix: -1
   - name: Cry
@@ -48,7 +57,7 @@ MonoBehaviour:
     loop: 0
     loopDelay: 0
     next: Idle
-    nextDelay: 4
+    nextDelay: 0
     mix: 0
     nextMix: -1
   - name: _ceyIdle
@@ -56,7 +65,7 @@ MonoBehaviour:
     speed: 1
     loop: 1
     loopDelay: 0
-    next: Idle
+    next: 
     nextDelay: 0
     mix: 0
     nextMix: -1

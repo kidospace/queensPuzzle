@@ -19,10 +19,10 @@ namespace qp {
             public string spineAnim;      // animation name inside the Spine export (e.g. "happy")
             [Tooltip("Playback speed: 1 = normal, 2 = twice as fast, 0.5 = half speed. Scales the clip and the loop/next delays.")]
             public float speed = 1f;      // time scale for this state
-            public bool loop;             // loops forever (no next)
+            public bool loop;             // loops forever, or — with a next — for nextDelay seconds, then next
             public float loopDelay;       // looping: extra rest on the end pose between cycles
-            public string next = "";      // not looping: state to enter when done; empty = hold the last pose
-            public float nextDelay;       // extra wait on the last pose before entering next
+            public string next = "";      // state to enter when done; empty = hold the last pose / loop forever
+            public float nextDelay;       // not looping: wait on the last pose before next; looping: seconds to loop before next (0 = forever)
             [Tooltip("Crossfade seconds when entering this state. 0 = snap, like the flipbook.")]
             public float mix;             // blend-in from whatever was playing before
             [Tooltip("Crossfade override used when THIS state chains into 'next'. -1 = use the next state's own mix.")]
@@ -44,5 +44,11 @@ namespace qp {
         }
 
         public State Default => string.IsNullOrEmpty(defaultState) ? null : Find(defaultState);
+
+#if UNITY_EDITOR
+        /// <summary>Editor only: an Inspector edit, so characters playing in Play mode take it at once.</summary>
+        public event Action Changed;
+        void OnValidate() => Changed?.Invoke();
+#endif
     }
 }

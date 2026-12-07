@@ -5,8 +5,9 @@ using UnityEngine;
 namespace qp {
     /// <summary>
     /// Controller inspector, twin of SOFlipbookControllerEditor: 'default' and every 'next' are
-    /// picked from the EXISTING states (dropdown, no free typing), and a looping state hides its
-    /// next/delay fields. 'spineAnim' draws with Spine's own dropdown (fed by skeletonDataAsset).
+    /// picked from the EXISTING states (dropdown, no free typing). 'Play' picks Once / Loop forever /
+    /// Loop, then next and shows only that mode's fields. 'spineAnim' draws with Spine's own
+    /// dropdown (fed by skeletonDataAsset).
     /// </summary>
     [CustomEditor(typeof(SOSpineController))]
     public class SOSpineControllerEditor : Editor {
@@ -32,7 +33,6 @@ namespace qp {
             for (int i = 0; i < statesProp.arraySize; i++) {
                 var s = statesProp.GetArrayElementAtIndex(i);
                 var nameProp = s.FindPropertyRelative("name");
-                var loopProp = s.FindPropertyRelative("loop");
 
                 using (new EditorGUILayout.VerticalScope("box")) {
                     using (new EditorGUILayout.HorizontalScope()) {
@@ -47,23 +47,61 @@ namespace qp {
                     EditorGUILayout.PropertyField(s.FindPropertyRelative("spineAnim"));
                     EditorGUILayout.PropertyField(s.FindPropertyRelative("speed"));
                     EditorGUILayout.PropertyField(s.FindPropertyRelative("mix"));
-                    EditorGUILayout.PropertyField(loopProp);
-
-                    if (loopProp.boolValue) {    // loop → no next, just the rest between cycles
-                        EditorGUILayout.PropertyField(s.FindPropertyRelative("loopDelay"));
-                    } else {
-                        var nextProp = s.FindPropertyRelative("next");
-                        nextProp.stringValue = NamePopup("Next", nextProp.stringValue, names, allowNone: true);
-                        if (!string.IsNullOrEmpty(nextProp.stringValue)) {
-                            EditorGUILayout.PropertyField(s.FindPropertyRelative("nextDelay"));
-                            EditorGUILayout.PropertyField(s.FindPropertyRelative("nextMix"));
-                        }
-                    }
+                    _drawPlay(s, nameProp.stringValue, names);
                 }
             }
 
             if (GUILayout.Button("+ Add State")) statesProp.arraySize++;
             serializedObject.ApplyModifiedProperties();
+        }
+
+        enum PlayMode { Once, Loop, LoopThenNext }
+        static readonly string[] PlayModeNames = { "Once", "Loop forever", "Loop, then next" };
+
+        // How the state plays, as one choice instead of loop + next fields that only make sense
+        // together. Read from the data (loop, next): a loop with a next is "Loop, then next".
+        static void _drawPlay(SerializedProperty s, string self, List<string> names) {
+            var loopProp = s.FindPropertyRelative("loop");
+            var nextProp = s.FindPropertyRelative("next");
+            var nextDelayProp = s.FindPropertyRelative("nextDelay");
+
+            var mode = !loopProp.boolValue ? PlayMode.Once
+                     : string.IsNullOrEmpty(nextProp.stringValue) ? PlayMode.Loop : PlayMode.LoopThenNext;
+            var picked = (PlayMode)EditorGUILayout.Popup("Play", (int)mode, PlayModeNames);
+            if (picked != mode) {
+                loopProp.boolValue = picked != PlayMode.Once;
+                if (picked == PlayMode.Loop) nextProp.stringValue = "";
+                if (picked == PlayMode.LoopThenNext) {
+                    if (string.IsNullOrEmpty(nextProp.stringValue))
+                        nextProp.stringValue = names.Find(n => n != self) ?? "";
+                    if (nextDelayProp.floatValue <= 0f) nextDelayProp.floatValue = 4f;
+                }
+                mode = picked;
+            }
+
+            switch (mode) {
+                case PlayMode.Once:
+                    nextProp.stringValue = NamePopup("Then", nextProp.stringValue, names, allowNone: true);
+                    if (string.IsNullOrEmpty(nextProp.stringValue)) {
+                        EditorGUILayout.LabelField(" ", "(none) holds the last pose", EditorStyles.miniLabel);
+                    } else {
+                        EditorGUILayout.PropertyField(nextDelayProp, new GUIContent("Hold Last Pose (sec)"));
+                        EditorGUILayout.PropertyField(s.FindPropertyRelative("nextMix"));
+                    }
+                    break;
+
+                case PlayMode.Loop:
+                    EditorGUILayout.PropertyField(s.FindPropertyRelative("loopDelay"), new GUIContent("Rest Between Loops (sec)"));
+                    break;
+
+                case PlayMode.LoopThenNext:
+                    EditorGUILayout.PropertyField(s.FindPropertyRelative("loopDelay"), new GUIContent("Rest Between Loops (sec)"));
+                    nextDelayProp.floatValue = Mathf.Max(0.1f,
+                        EditorGUILayout.FloatField("Loop For (sec)", nextDelayProp.floatValue));
+                    nextProp.stringValue = NamePopup("Then", nextProp.stringValue, names, allowNone: false);
+                    EditorGUILayout.PropertyField(s.FindPropertyRelative("nextMix"));
+                    break;
+            }
         }
 
         // Dropdown over the existing state names; a stale value stays visible as "(missing)".

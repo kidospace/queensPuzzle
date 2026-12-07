@@ -19,6 +19,7 @@ namespace qp {
         float _wait;       // >0: counting down on the last pose (to next state or loop restart)
         bool _restart;     // what _wait leads to: restart this loop (true) or enter next (false)
         bool _done;        // non-loop, no next: finished — hold the last pose
+        float _elapsed;    // seconds in the current state — a loop with a 'next' leaves after nextDelay
 
         public SOSpineController Controller => _controller;
         public string CurrentState => _state != null ? _state.name : null;
@@ -64,7 +65,31 @@ namespace qp {
             }
         }
 
-        void OnEnable() => PlayDefault();
+        void OnEnable() {
+#if UNITY_EDITOR
+            if (_controller != null) _controller.Changed += _OnControllerChanged;
+#endif
+            PlayDefault();
+        }
+
+#if UNITY_EDITOR
+        void OnDisable() {
+            if (_controller != null) _controller.Changed -= _OnControllerChanged;
+        }
+
+        // An Inspector edit in Play mode: the playing state takes its new values now, not at its
+        // next entry. A changed animation restarts it; timings just carry on with the new numbers.
+        void _OnControllerChanged() {
+            if (!Application.isPlaying || _state == null) return;
+            var s = _controller.Find(_state.name);
+            if (s == null) return;
+            var playing = _skeleton != null ? _skeleton.AnimationState.GetTrack(0) : null;
+            bool replay = playing == null || playing.Animation.Name != s.spineAnim
+                          || playing.Loop != (s.loop && s.loopDelay <= 0f);
+            _state = s;
+            if (replay) Play(s);
+        }
+#endif
 
         /// <summary>Enter the controller's default state — a (none) default means: sit still
         /// on the setup pose until someone calls Play().</summary>
@@ -111,6 +136,7 @@ namespace qp {
             _state = s;
             _wait = 0f;
             _done = false;
+            _elapsed = 0f;
 
             // A loop with a rest between cycles plays as one-shot and is restarted by Update();
             // a plain loop is handed to Spine. Board-wide sync comes from the callers playing
@@ -131,6 +157,12 @@ namespace qp {
 
         void Update() {
             if (_state == null || _done) return;
+
+            // a loop with a 'next' loops for nextDelay seconds, then moves on (Idle → Thinking)
+            if (_state.loop && !string.IsNullOrEmpty(_state.next) && _state.nextDelay > 0f) {
+                _elapsed += Time.deltaTime;
+                if (_elapsed >= _state.nextDelay / Speed(_state)) { _PlayNext(); return; }
+            }
 
             if (_wait > 0f) {   // resting on the last pose
                 _wait -= Time.deltaTime;

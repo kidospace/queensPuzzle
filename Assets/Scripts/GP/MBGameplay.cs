@@ -545,21 +545,15 @@ namespace qp {
 
             MBFirstPlayToturial.TryBegin(this);   // first level ever → guided tutorial
 
-            // restored/revealed queens hold their base pose through the bloom; a beat later the
-            // whole board starts idling together — unless a newer mood played meanwhile (a queen
-            // placed during the beat): the stale idle must never cut it mid-animation
-            int mood = _moodVersion;
-            yield return new WaitForSecondsRealtime(3f);
-            if (mood == _moodVersion) PlayQueens(MBCell.QueenState.IDLE);
+            // restored/revealed queens hold their base pose through the bloom, then the whole
+            // board starts idling together at once
+            PlayQueens(MBCell.QueenState.IDLE);
         }
-
-        int _moodVersion;   // bumps on every PlayQueens — lets delayed mood changes detect they're stale
 
         // Play a queen animation on every OPENED queen (placed cells only) — all in the same
         // frame, so the flipbooks stay in sync.
         void PlayQueens(MBCell.QueenState state) {
             if (_cells == null) return;
-            _moodVersion++;
             foreach (var cell in _cells)
                 if (cell != null && cell.State == MBCell.ECellType.QUEEN) cell.PlayQueen(state);
         }
