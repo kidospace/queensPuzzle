@@ -98,7 +98,8 @@ namespace qp {
             MaxSdkCallbacks.Rewarded.OnAdLoadedEvent       += (id, info) => { _rewardedLoaded = true; _rewardedRetry = 0; };
             MaxSdkCallbacks.Rewarded.OnAdLoadFailedEvent   += (id, err)  => { _rewardedLoaded = false; RetryLoad(ref _rewardedRetry, () => MaxSdk.LoadRewardedAd(RewardedId)); };
             MaxSdkCallbacks.Rewarded.OnAdReceivedRewardEvent += (id, reward, info) => _rewardedEarned = true;
-            MaxSdkCallbacks.Rewarded.OnAdDisplayedEvent    += (id, info) => MBAdCurtain.Instance.AdDisplayed();
+            MaxSdkCallbacks.Rewarded.OnAdDisplayedEvent    += (id, info) => { MBAdCurtain.Instance.AdDisplayed(); MaxSdk.TrackEvent("ad_view"); };
+            MaxSdkCallbacks.Rewarded.OnAdClickedEvent      += (id, info) => MaxSdk.TrackEvent("ad_clicked");
             MaxSdkCallbacks.Rewarded.OnAdDisplayFailedEvent += (id, err, info) => FinishRewarded();
             MaxSdkCallbacks.Rewarded.OnAdHiddenEvent       += (id, info) => FinishRewarded();
         }
@@ -155,7 +156,9 @@ namespace qp {
         static void WireInterstitial() {
             MaxSdkCallbacks.Interstitial.OnAdLoadedEvent        += (id, info) => { _interstitialLoaded = true; _interstitialRetry = 0; };
             MaxSdkCallbacks.Interstitial.OnAdLoadFailedEvent    += (id, err)  => { _interstitialLoaded = false; RetryLoad(ref _interstitialRetry, () => MaxSdk.LoadInterstitial(InterstitialId)); };
-            MaxSdkCallbacks.Interstitial.OnAdDisplayedEvent     += (id, info) => MBAdCurtain.Instance.AdDisplayed();
+            // AppLovin SDK funnel events (asked for by AppLovin): every fullscreen show/click, daily runs included; no banners.
+            MaxSdkCallbacks.Interstitial.OnAdDisplayedEvent     += (id, info) => { MBAdCurtain.Instance.AdDisplayed(); MaxSdk.TrackEvent("ad_view"); };
+            MaxSdkCallbacks.Interstitial.OnAdClickedEvent       += (id, info) => MaxSdk.TrackEvent("ad_clicked");
             MaxSdkCallbacks.Interstitial.OnAdDisplayFailedEvent += (id, err, info) => FinishInterstitial(displayed: false);
             MaxSdkCallbacks.Interstitial.OnAdHiddenEvent        += (id, info) => FinishInterstitial(displayed: true);
         }
